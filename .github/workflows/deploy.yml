@@ -92,10 +92,8 @@ jobs:
         run: echo "DATE=$(date +'%Y.%m.%d')" >> $GITHUB_ENV
 
       - name: Build and push Docker images
-        uses: docker/build-push-action@v7
+        uses: jnstockley/devops/.github/actions/build-docker-image@8954a1b56fe8a44a8b78ed2079450dc499f54659
         with:
-          context: .
-          platforms: linux/amd64,linux/arm64
           push: true
           tags: jnstockley/airflow:latest,jnstockley/airflow:${{ env.DATE }}
           labels: ${{ steps.meta.outputs.labels }}
