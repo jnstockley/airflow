@@ -1,9 +1,9 @@
 {
-  "extends": [
-    "config:recommended",
-    "abandonments:recommended"
-  ],
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>jnstockley/devops//renovate/default",
+    "github>jnstockley/devops//renovate/actions"
+  ],
   "baseBranchPatterns": [
     "beta"
   ],
@@ -50,24 +50,39 @@
   ],
   "packageRules": [
     {
-      "matchManagers": ["pyenv"],
+      "matchManagers": [
+        "pyenv"
+      ],
       "enabled": false
     },
     {
       "description": "The built-in dockerfile/docker manager can't parse the composite FROM tag (multiple ARGs + suffix), so let the two custom managers above be the sole source of truth for this image.",
-      "matchManagers": ["dockerfile"],
-      "matchPackageNames": ["dhi.io/airflow", "airflow"],
+      "matchManagers": [
+        "dockerfile"
+      ],
+      "matchPackageNames": [
+        "dhi.io/airflow",
+        "airflow"
+      ],
       "enabled": false
     },
     {
-      "matchDatasources": ["docker"],
-      "matchDepNames": ["apache/airflow"],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchDepNames": [
+        "apache/airflow"
+      ],
       "semanticCommitType": "minor",
       "semanticCommitScope": "airflow"
     },
     {
-      "matchDatasources": ["python-version"],
-      "matchPackageNames": ["python"],
+      "matchDatasources": [
+        "python-version"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
       "groupName": "Python",
       "groupSlug": "python",
       "semanticCommitType": "minor",
